@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nebulix | Chaveiros e peças em impressão 3D</title>
+<meta name="description" content="Chaveiros com nome, decoração, acessórios e presentes em impressão 3D. Pronta entrega e encomendas pelo WhatsApp.">
+<link rel="canonical" href="https://nebulix3d.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://nebulix3d.github.io/">
+<meta property="og:title" content="Nebulix | Chaveiros e peças em impressão 3D">
+<meta property="og:description" content="Digite um nome e veja o chaveiro sendo impresso. Encomendas pelo WhatsApp.">
+<meta property="og:image" content="https://nebulix3d.github.io/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#5a2be0">
+<link rel="icon" href="img/icone.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icone.png">
+<link rel="preload" href="fonts/anybody-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<noscript><style>.mesa img { display: block !important; }</style></noscript>
+<script type="module" src="js/site.js"></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+<header class="topo">
+  <a class="marca" href="#conteudo" aria-label="Nebulix, início"><img src="img/logo.webp" width="72" height="72" alt=""><span>Nebulix</span></a>
+  <nav aria-label="Principal">
+    <a href="#pecas">Peças</a>
+    <a href="#pedidos">Pedidos</a>
+    <a href="#lojas">Para lojas</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<main id="conteudo">
+  <section class="impressao" aria-labelledby="titulo">
+    <div class="chamada">
+      <h1 id="titulo"><span>Digite um nome.</span> <span>A gente imprime.</span></h1>
+      <p>A Nebulix faz peças pequenas em impressão 3D: chaveiros, decoração, acessórios e presentes. Tem pronta entrega e tem sob encomenda.</p>
+    </div>
+
+    <div class="mesa" id="mesa"><img src="img/mesa.webp" width="1440" height="900" loading="lazy" alt="Chaveiro com o nome Nebulix em relevo sobre a mesa de uma impressora 3D"></div>
+
+    <form id="monte" autocomplete="off">
+      <div class="campo">
+        <label for="nome">Nome no chaveiro</label>
+        <input id="nome" name="nome" type="text" maxlength="10" placeholder="Nebulix" enterkeyhint="done" spellcheck="false">
+      </div>
+      <div class="cores">
+        <fieldset>
+          <legend>Base</legend>
+          <label style="--c:#1d1438"><input type="radio" name="base" value="#1d1438" data-nome="preta"><span>Preta</span></label>
+          <label style="--c:#f4f2fa"><input type="radio" name="base" value="#f4f2fa" data-nome="branca" checked><span>Branca</span></label>
+          <label style="--c:#8a5cff"><input type="radio" name="base" value="#8a5cff" data-nome="roxa"><span>Roxa</span></label>
+          <label style="--c:#35c4e8"><input type="radio" name="base" value="#35c4e8" data-nome="azul"><span>Azul</span></label>
+        </fieldset>
+        <fieldset>
+          <legend>Letras</legend>
+          <label style="--c:#1d1438"><input type="radio" name="letras" value="#1d1438" data-nome="pretas"><span>Pretas</span></label>
+          <label style="--c:#f4f2fa"><input type="radio" name="letras" value="#f4f2fa" data-nome="brancas"><span>Brancas</span></label>
+          <label style="--c:#8a5cff"><input type="radio" name="letras" value="#8a5cff" data-nome="roxas" checked><span>Roxas</span></label>
+          <label style="--c:#35c4e8"><input type="radio" name="letras" value="#35c4e8" data-nome="azuis"><span>Azuis</span></label>
+        </fieldset>
+      </div>
+      <a class="botao" id="pedir" data-msg="Oi! Quero um chaveiro personalizado. Pode me passar o orçamento?" href="https://wa.me/5519978000130">Pedir este chaveiro no WhatsApp</a>
+      <p class="nota">A prévia é ilustrativa. As cores disponíveis a gente confirma na conversa.</p>
+    </form>
+
+    <div class="painel">
+      <span id="camada"></span>
+      <button type="button" id="pausar" hidden>Pausar</button>
+      <button type="button" id="repetir" hidden>Imprimir de novo</button>
+    </div>
+  </section>
+
+  <section class="pecas" id="pecas" aria-labelledby="t-pecas">
+    <div class="abre">
+      <h2 id="t-pecas">Peças que cabem na mão, na mesa e no chaveiro</h2>
+      <p>Estes são modelos 3D de exemplo, para dar ideia do que dá para fazer. As fotos das peças impressas saem primeiro no <a href="https://www.instagram.com/nebulix3d/">Instagram</a>.</p>
+    </div>
+    <!-- Para trocar um modelo por foto: salve a imagem em img/ e mude o src (e o alt) da peça. -->
+    <ul class="prateleira">
+      <li class="alta">
+        <img src="img/vaso.webp" width="900" height="1100" loading="lazy" alt="Vaso roxo com paredes torcidas em espiral">
+        <h3>Vaso torcido</h3>
+        <p>Decoração para flor seca ou planta artificial.</p>
+        <a data-msg="Oi! Vi o vaso torcido no site e queria um orçamento." href="https://wa.me/5519978000130">Pedir orçamento do vaso</a>
+      </li>
+      <li>
+        <img src="img/chaveiro.webp" width="900" height="600" loading="lazy" alt="Chaveiro azul com o nome Luna em letras brancas">
+        <h3>Chaveiro com nome</h3>
+        <p>Nome, apelido ou nome da empresa, em duas cores.</p>
+        <a data-msg="Oi! Vi o chaveiro com nome no site e queria um orçamento." href="https://wa.me/5519978000130">Pedir orçamento do chaveiro</a>
+      </li>
+      <li>
+        <img src="img/suporte.webp" width="900" height="600" loading="lazy" alt="Suporte de mesa para celular, preto, visto de lado">
+        <h3>Suporte de celular</h3>
+        <p>Para a mesa de trabalho ou o balcão da cozinha.</p>
+        <a data-msg="Oi! Vi o suporte de celular no site e queria um orçamento." href="https://wa.me/5519978000130">Pedir orçamento do suporte</a>
+      </li>
+      <li>
+        <img src="img/letreiro.webp" width="900" height="600" loading="lazy" alt="Letreiro de mesa roxo com a palavra Amor">
+        <h3>Letreiro de mesa</h3>
+        <p>Uma palavra curta em letras grossas, para presente.</p>
+        <a data-msg="Oi! Vi o letreiro de mesa no site e queria um orçamento." href="https://wa.me/5519978000130">Pedir orçamento do letreiro</a>
+      </li>
+      <li>
+        <img src="img/planeta.webp" width="900" height="600" loading="lazy" alt="Miniatura de planeta branco com anel roxo">
+        <h3>Planeta de estante</h3>
+        <p>Miniatura com anel, para estante ou mesa de estudo.</p>
+        <a data-msg="Oi! Vi o planeta de estante no site e queria um orçamento." href="https://wa.me/5519978000130">Pedir orçamento do planeta</a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="pedidos" id="pedidos" aria-labelledby="t-pedidos">
+    <h2 id="t-pedidos">Leve o que já está pronto ou peça do seu jeito</h2>
+    <div class="pronta">
+      <h3>Pronta entrega</h3>
+      <p>Peças pequenas que já saíram da impressora. Pergunte o que tem hoje e combine a entrega.</p>
+      <a class="botao claro" data-msg="Oi! O que vocês têm a pronta entrega hoje?" href="https://wa.me/5519978000130">Ver o que tem pronto</a>
+    </div>
+    <div class="encomenda">
+      <h3>Sob encomenda</h3>
+      <ol>
+        <li><strong>Você manda a ideia.</strong> Pode ser um nome, uma foto, um desenho ou um link.</li>
+        <li><strong>A gente fecha os detalhes.</strong> Tamanho, cor, quantidade, preço e prazo, antes de imprimir.</li>
+        <li><strong>A impressora trabalha.</strong> A peça sobe camada por camada, como no topo desta página.</li>
+        <li><strong>Você recebe.</strong> A entrega é combinada na conversa.</li>
+      </ol>
+      <a class="botao claro" data-msg="Oi! Tenho uma ideia de peça e queria um orçamento." href="https://wa.me/5519978000130">Mandar minha ideia</a>
+    </div>
+  </section>
+
+  <section class="lojas" id="lojas" aria-labelledby="t-lojas">
+    <div>
+      <h2 id="t-lojas">Tem loja no bairro? Cabe um chaveiro no balcão.</h2>
+      <p>Estamos procurando lojas parceiras para vender chaveiros personalizados. Pode ser com o nome da loja, do bairro ou com um tema que o seu cliente goste.</p>
+      <a class="botao escuro" data-msg="Oi! Tenho uma loja e quero conversar sobre vender os chaveiros da Nebulix." href="https://wa.me/5519978000130">Conversar sobre parceria</a>
+    </div>
+    <img src="img/lote.webp" width="1200" height="900" loading="lazy" alt="Mesa de impressão com oito chaveiros iguais com a palavra Café">
+  </section>
+</main>
+
+<footer class="contato" id="contato">
+  <img src="img/robo.webp" width="920" height="897" loading="lazy" alt="Mascote da Nebulix: um robô astronauta com carretéis de filamento nos ouvidos, desenhando um cubo com uma caneta 3D">
+  <div>
+    <h2>Conte o que você quer imprimir</h2>
+    <dl>
+      <div><dt>WhatsApp</dt><dd><a data-msg="Oi! Vim pelo site da Nebulix." href="https://wa.me/5519978000130">(19) 97800-0130</a></dd></div>
+      <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/nebulix3d/">@nebulix3d</a></dd></div>
+    </dl>
+  </div>
+</footer>
+</body>
+</html>
