@@ -4,6 +4,7 @@ import { keychain, BEAD, LAYER } from './keychain.js';
 
 const PRINT_SECONDS = 12;
 const TRAVEL_SPEEDUP = 3.5;
+const SETTLE_SECONDS = 4;
 const HEAD_LIFT = 12;
 
 const lerp = THREE.MathUtils.lerp;
@@ -83,7 +84,7 @@ function buildGantry(scene) {
   };
 }
 
-export function createPrinter(stage, { text, colors, onProgress, reduced }) {
+export function createPrinter(stage, { text, colors, onProgress, onLost, reduced }) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.shadowMap.enabled = true;
   renderer.domElement.setAttribute('aria-hidden', 'true');
@@ -179,13 +180,20 @@ export function createPrinter(stage, { text, colors, onProgress, reduced }) {
     // O carimbo do quadro pode ser anterior ao performance.now() gravado em last.
     const dt = Math.min(0.05, Math.max(0, (now - last) / 1000 || 0));
     last = now;
-    if (playing) { clock += dt; update(dt); if (finishedAt === null) gantry.spin(clock * 16); }
+    if (playing) {
+      // Depois de pronta, a câmera desacelera até parar e a cena deixa de gastar bateria.
+      const rest = finishedAt === null ? 1 : Math.max(0, 1 - (elapsed - finishedAt) / SETTLE_SECONDS);
+      clock += dt * rest;
+      update(dt);
+      if (finishedAt === null) gantry.spin(clock * 16);
+    }
     draw();
     wake();
   }
+  const settled = () => finishedAt !== null && elapsed - finishedAt > SETTLE_SECONDS;
   // Só há quadros enquanto algo se move e o palco está na tela.
   function wake() {
-    if (!raf && visible && !document.hidden && (playing || Math.abs(dragTarget - drag) > 0.001)) raf = requestAnimationFrame(frame);
+    if (!raf && visible && !document.hidden && ((playing && !settled()) || Math.abs(dragTarget - drag) > 0.001)) raf = requestAnimationFrame(frame);
   }
 
   function resize() {
@@ -207,6 +215,12 @@ export function createPrinter(stage, { text, colors, onProgress, reduced }) {
 
   let px = null;
   const canvas = renderer.domElement;
+  canvas.addEventListener('webglcontextlost', () => {
+    visible = false;
+    cancelAnimationFrame(raf);
+    canvas.remove();
+    onLost();
+  });
   canvas.addEventListener('pointerdown', (e) => { px = e.clientX; canvas.setPointerCapture(e.pointerId); });
   canvas.addEventListener('pointermove', (e) => {
     if (px === null) return;
@@ -221,7 +235,7 @@ export function createPrinter(stage, { text, colors, onProgress, reduced }) {
   wake();
 
   return {
-    print(name) { load(name); draw(); wake(); },
+    print(name) { load(name); draw(); last = performance.now(); wake(); },
     paint(c) {
       colors = c;
       beads.paint(c);

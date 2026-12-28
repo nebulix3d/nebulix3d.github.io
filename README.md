@@ -5,8 +5,12 @@ Site da Nebulix, impressão 3D. HTML, CSS e JavaScript estáticos, publicados pe
 ## Trocar um modelo 3D por foto
 
 1. Salve a foto em `img/` (900×600; a do vaso é 900×1100).
-2. Em `index.html`, na seção `id="pecas"`, mude o `src` e o `alt` da peça.
+2. Em `index.html`, na seção `id="pecas"`, mude o `src` e o `alt` da peça e apague `srcset` e `sizes`.
 3. Ajuste nome e descrição. O texto em `data-msg` é a mensagem que chega no WhatsApp.
+
+## Mandar uma prévia pronta
+
+`https://nebulix3d.github.io/?nome=Luna&base=azul&letras=brancas` abre o site já imprimindo esse chaveiro. Bases: preta, branca, roxa, azul. Letras: pretas, brancas, roxas, azuis.
 
 ## Mudar a impressora do topo
 

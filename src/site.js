@@ -16,12 +16,32 @@ const clean = (s) => s.replace(/[^\p{Script=Latin}\p{N} .&!?'-]/gu, '').replace(
 const name = () => clean(input.value) || 'Nebulix';
 const picked = (group) => form.querySelector(`input[name="${group}"]:checked`);
 
+// ?nome=Luna&base=azul&letras=brancas abre a prévia pronta: serve para o cliente e para a loja.
+const params = new URLSearchParams(location.search);
+if (params.has('nome')) input.value = clean(params.get('nome')).slice(0, input.maxLength).trim();
+for (const group of ['base', 'letras']) {
+  for (const radio of form.elements[group]) if (radio.dataset.nome === params.get(group)) radio.checked = true;
+}
+
+function previewUrl(typed) {
+  const url = new URL(location.origin + location.pathname);
+  if (typed) url.searchParams.set('nome', typed);
+  url.searchParams.set('base', picked('base').dataset.nome);
+  url.searchParams.set('letras', picked('letras').dataset.nome);
+  return url.href;
+}
+
 function refreshOrder() {
   const typed = clean(input.value);
   const cores = `base ${picked('base').dataset.nome}, letras ${picked('letras').dataset.nome}`;
   order.href = wa(typed
-    ? `Oi! Quero um chaveiro com o nome "${typed}" (${cores}). Pode me passar o orçamento?`
+    ? `Oi! Quero um chaveiro com o nome "${typed}" (${cores}). Pode me passar o orçamento? Prévia: ${previewUrl(typed)}`
     : `Oi! Quero um chaveiro personalizado (${cores}). Pode me passar o orçamento?`);
+}
+
+function edited() {
+  refreshOrder();
+  history.replaceState(null, '', previewUrl(clean(input.value)) + location.hash);
 }
 refreshOrder();
 
@@ -34,12 +54,15 @@ function setPlaying(p) {
 
 let timer;
 input.addEventListener('input', () => {
-  refreshOrder();
   clearTimeout(timer);
-  timer = setTimeout(() => { if (printer) { if (!reduced) setPlaying(true); printer.print(name()); } }, 450);
+  refreshOrder();
+  timer = setTimeout(() => {
+    edited();
+    if (printer) { if (!reduced) setPlaying(true); printer.print(name()); }
+  }, 450);
 });
 form.addEventListener('change', () => {
-  refreshOrder();
+  edited();
   printer?.paint([picked('base').value, picked('letras').value]);
 });
 form.addEventListener('submit', (e) => { e.preventDefault(); input.blur(); });
@@ -53,13 +76,22 @@ async function start() {
       document.fonts.load('800 expanded 20px "Anybody"', 'Nebulix'),
     ]);
     printer = createPrinter(stage, {
+      onLost() {
+        printer = null;
+        stage.classList.add('parada');
+        document.querySelector('.painel').hidden = true;
+      },
       text: name(),
       colors: [picked('base').value, picked('letras').value],
       reduced,
       onProgress({ layer, layers, done }) {
         status.textContent = done ? `Pronto, ${layers} camadas` : `Camada ${layer} de ${layers}`;
+        const focused = document.activeElement;
         toggle.hidden = done || reduced;
         again.hidden = !done || reduced;
+        // O botão com foco some ao trocar de estado; o foco passa para o que entrou.
+        if (focused === toggle && toggle.hidden) again.focus({ preventScroll: true });
+        if (focused === again && again.hidden) toggle.focus({ preventScroll: true });
       },
     });
   } catch (err) {

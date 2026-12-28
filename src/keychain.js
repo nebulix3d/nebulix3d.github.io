@@ -2,7 +2,7 @@ import { slice } from './slicer.js';
 
 export const BEAD = 0.95;
 export const LAYER = 0.62;
-const PX = 9;
+const PX = 6;
 const FONT = '"Anybody"';
 
 function layerCanvas(wMm, hMm) {
