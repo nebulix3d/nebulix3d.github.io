@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { Beads } from './beads.js';
 import { keychain, BEAD, LAYER } from './keychain.js';
 
-const PRINT_SECONDS = 26;
+const PRINT_SECONDS = 12;
 const TRAVEL_SPEEDUP = 3.5;
 const HEAD_LIFT = 12;
 
@@ -104,6 +104,8 @@ export function createPrinter(stage, { text, colors, onProgress, reduced }) {
   const gantry = buildGantry(scene);
 
   let piece, beads, ends, total, elapsed, finishedAt, at, layerShown;
+  // O CSS decide o arranjo: palco absoluto = impressora ao lado do texto.
+  let wide = false;
   let drag = 0, dragTarget = 0, clock = 0, playing = !reduced, visible = true, raf = 0, last = 0;
 
   function load(name, startAt = 0) {
@@ -164,7 +166,6 @@ export function createPrinter(stage, { text, colors, onProgress, reduced }) {
   }
 
   function draw() {
-    const wide = stage.clientWidth > 860;
     drag += (dragTarget - drag) * 0.12;
     const az = 0.36 + drag + (reduced ? 0 : Math.sin(clock * 0.22) * 0.16);
     const dist = wide ? 285 * Math.max(1, 1.55 / camera.aspect) : Math.max(215, 250 - stage.clientWidth * 0.05);
@@ -194,7 +195,8 @@ export function createPrinter(stage, { text, colors, onProgress, reduced }) {
     renderer.setSize(w, h);
     camera.aspect = w / h;
     // Em telas largas a mesa vai para a direita e o texto ocupa a esquerda.
-    if (w > 860) camera.setViewOffset(w, h, -w * 0.2, -h * 0.05, w, h);
+    wide = getComputedStyle(stage).position === 'absolute';
+    if (wide) camera.setViewOffset(w, h, -w * 0.2, -h * 0.05, w, h);
     else camera.clearViewOffset();
     camera.updateProjectionMatrix();
     draw();

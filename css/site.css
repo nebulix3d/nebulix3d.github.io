@@ -94,9 +94,10 @@ section, footer { scroll-margin-top: 1rem; }
   --foco: var(--ciano);
 }
 .marca { display: flex; align-items: center; gap: 0.7rem; font: 750 1.2rem var(--titulo); font-stretch: 130%; text-decoration: none; }
+.marca { flex: none; }
 .marca img { width: 3.5rem; height: 3.5rem; }
 .topo nav { display: flex; gap: 1.8rem; font-weight: 600; }
-.topo nav a { padding: 0.6rem 0; text-decoration: none; }
+.topo nav a { padding: 0.65rem 0; white-space: nowrap; text-decoration: none; }
 .topo nav a:hover { text-decoration: underline; }
 
 /* Impressora */
@@ -141,7 +142,7 @@ section, footer { scroll-margin-top: 1rem; }
 fieldset { min-width: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
 fieldset label { position: relative; display: block; width: 2.65rem; height: 2.75rem; cursor: pointer; }
 fieldset input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
-fieldset span { position: absolute; inset: 5px; border-radius: 50%; border: 2px solid var(--lilas); background: var(--c); font-size: 0; }
+fieldset span { position: absolute; inset: 0; margin: auto; width: min(2.1rem, 84%); height: fit-content; aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--lilas); background: var(--c); font-size: 0; }
 fieldset input:hover + span { border-color: var(--branco); }
 fieldset input:checked + span { outline: 3px solid var(--branco); outline-offset: 2px; border-color: var(--violeta); }
 fieldset input:focus-visible + span { outline: 3px solid var(--ciano); outline-offset: 2px; }
@@ -173,7 +174,7 @@ fieldset input:focus-visible + span { outline: 3px solid var(--ciano); outline-o
 .prateleira .alta img { flex: 1; min-height: 0; object-fit: contain; object-position: bottom; }
 .prateleira h3 { margin-top: 0.9rem; }
 .prateleira p { margin: 0.25rem 0 0.4rem; color: var(--cinza); }
-.prateleira a { padding: 0.35rem 0; color: var(--violeta-fundo); font-weight: 600; }
+.prateleira a { padding: 0.6rem 0; color: var(--violeta-fundo); font-weight: 600; }
 
 /* Pedidos */
 .pedidos {
@@ -219,27 +220,67 @@ fieldset input:focus-visible + span { outline: 3px solid var(--ciano); outline-o
   --foco: var(--ciano);
 }
 .contato img { justify-self: center; width: min(100%, 32rem); }
-.contato dl { display: grid; gap: 1.4rem; margin-top: 2rem; }
+.contato dd a { display: inline-block; padding: 0.5rem 0; }
+.contato dl { display: grid; gap: 1rem; margin-top: 2rem; }
 .contato dt { color: var(--lilas); }
 .contato dd { font: 700 clamp(1.4rem, 1rem + 1.7vw, 2.2rem)/1.3 var(--titulo); font-stretch: 110%; }
 
 @media (max-width: 860px) {
-  .impressao { display: flex; flex-direction: column; align-items: stretch; gap: 0; min-height: 0; padding: 6rem 0 2.5rem; }
-  .chamada, #monte, .painel { margin-inline: var(--margem); }
-  .mesa { position: relative; inset: auto; height: min(46svh, 24rem); }
-  .painel { order: 0; align-self: auto; justify-content: space-between; margin-bottom: 1.25rem; }
-  #monte { order: 1; max-width: none; }
   .abre, .pedidos, .lojas, .contato { grid-template-columns: minmax(0, 1fr); }
-  .prateleira { grid-template-columns: 1fr 1fr; gap: 2.5rem 1.25rem; }
+  .prateleira { grid-template-columns: 1fr 1fr; gap: 2.25rem 1.25rem; }
   .prateleira .alta { grid-column: 1 / -1; grid-row: auto; }
-  .prateleira .alta img { max-height: 24rem; align-self: center; }
-  .topo nav { gap: 1.1rem; }
-  .topo nav a:nth-child(-n + 3) { display: none; }
+  .prateleira .alta img { max-height: 22rem; align-self: center; }
+  .topo { padding-block: 0.5rem; }
+  .marca img { width: 3rem; height: 3rem; }
 }
-@media (max-width: 480px) {
-  .prateleira { grid-template-columns: 1fr; }
-  .cores { gap: 1rem 1.25rem; }
-  #monte .botao { width: 100%; }
+
+/* Celular em pé e tablet: título, impressora e campo do nome cabem na primeira tela. */
+@media (max-width: 600px), (max-width: 860px) and (orientation: portrait) {
+  .impressao { display: flex; flex-direction: column; align-items: stretch; gap: 0; min-height: 0; padding: 5rem 0 2.5rem; }
+  .chamada { display: contents; }
+  .chamada h1, .chamada p, #monte, .painel { margin-inline: var(--margem); }
+  .chamada h1 { position: relative; z-index: 1; font-size: min(8vw, 3.4rem); }
+  .chamada p { order: 2; margin-top: 1.75rem; max-width: 34rem; font-size: 1.0625rem; }
+  .mesa {
+    position: relative;
+    inset: auto;
+    height: clamp(14rem, 38svh, 30rem);
+    /* o fio e o trilho saem de cena sem corte seco sob o título */
+    mask-image: linear-gradient(transparent, #000 2.5rem);
+  }
+  .painel { align-self: stretch; justify-content: space-between; margin-top: -3.25rem; margin-bottom: 1rem; pointer-events: none; }
+  .painel button { pointer-events: auto; }
+  #monte { order: 1; max-width: none; gap: 1rem; }
+  .cores { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .cores fieldset { flex-wrap: nowrap; gap: 0; }
+  .cores fieldset label { flex: 0 1 2.75rem; }
+}
+
+@media (max-width: 600px) {
+  .marca span { display: none; }
+  .topo nav { gap: clamp(0.6rem, 4.2vw, 1.4rem); font-size: clamp(0.9rem, 4.2vw, 1rem); }
+  .abre { gap: 1rem; }
+  .prateleira { margin-top: 1.5rem; }
+  .prateleira h3 { font-size: 1.05rem; }
+  .prateleira p { font-size: 1rem; line-height: 1.4; }
+  .prateleira li:not(.alta) a { margin-top: auto; }
+  .prateleira .alta img { max-height: 19rem; }
+  .botao { width: 100%; }
+  .contato img { width: min(100%, 21rem); }
+}
+
+/* Celular deitado: texto à esquerda, impressora à direita. */
+@media (min-width: 601px) and (max-height: 500px) and (orientation: landscape) {
+  .impressao { grid-template-columns: minmax(0, 20rem) 1fr; column-gap: 1.5rem; row-gap: 0.9rem; padding: 4.5rem var(--margem) 1.25rem; }
+  .chamada h1 { font-size: 1.65rem; }
+  .chamada p, .nota { display: none; }
+  #monte { gap: 0.8rem; }
+  .campo label, legend { margin-bottom: 0.15rem; }
+  .campo input { font-size: 1.25rem; }
+  .cores { flex-wrap: nowrap; gap: 1rem; }
+  .cores fieldset { flex-wrap: nowrap; gap: 0; }
+  .cores fieldset label { width: 2.3rem; }
+  #monte .botao { min-height: 2.75rem; padding-block: 0.5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
