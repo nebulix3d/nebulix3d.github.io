@@ -10,7 +10,7 @@ Site da Nebulix, impressão 3D. HTML, CSS e JavaScript estáticos, publicados pe
 
 ## Mandar uma prévia pronta
 
-`https://nebulix3d.github.io/?nome=Luna&base=azul&letras=brancas` abre o site já imprimindo esse chaveiro. Bases: preta, branca, roxa, azul. Letras: pretas, brancas, roxas, azuis.
+`https://nebulix.link/?nome=Luna&base=azul&letras=brancas` abre o site já imprimindo esse chaveiro. Bases: preta, branca, roxa, azul. Letras: pretas, brancas, roxas, azuis.
 
 ## Mudar a impressora do topo
 
