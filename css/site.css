@@ -212,27 +212,27 @@ fieldset input:focus-visible + span { outline: 3px solid var(--ciano); outline-o
 
 /* Contato */
 .contato {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 1.25rem clamp(2rem, 5vw, 4rem);
-  padding: 1.75rem var(--margem);
+  justify-content: space-between;
+  gap: 0.5rem 3rem;
+  padding: 1.5rem var(--margem);
   background: var(--noite);
   color: var(--branco);
   --foco: var(--ciano);
 }
-.contato img { justify-self: center; width: 15rem; }
-.contato h2 { font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem); }
-.contato dd a { display: inline-block; padding: 0.5rem 0; }
-.contato dl { display: flex; flex-wrap: wrap; gap: 0.5rem 3rem; margin-top: 1rem; }
-.contato dt { color: var(--lilas); }
-.contato dd { font: 700 clamp(1.2rem, 1rem + 0.6vw, 1.5rem)/1.3 var(--titulo); font-stretch: 110%; }
+.contato p { font: 750 1.2rem/1.3 var(--titulo); font-stretch: 130%; }
+.contato ul { display: flex; flex-wrap: wrap; gap: 0 2.5rem; }
+.contato a { display: inline-block; padding: 0.65rem 0; font-weight: 600; text-decoration: none; }
+.contato a:hover { text-decoration: underline; }
+.contato span { margin-right: 0.4rem; color: var(--lilas); font-weight: 400; }
 
 .perdida { display: grid; align-content: center; justify-items: start; gap: 1.5rem; min-height: 100svh; padding: var(--margem); background: var(--violeta); color: var(--branco); --foco: var(--ciano); }
 .painel[hidden] { display: none; }
 
 @media (max-width: 860px) {
-  .abre, .pedidos, .lojas, .contato { grid-template-columns: minmax(0, 1fr); }
+  .abre, .pedidos, .lojas { grid-template-columns: minmax(0, 1fr); }
   .prateleira { grid-template-columns: 1fr 1fr; gap: 2.25rem 1.25rem; }
   .prateleira .alta { grid-column: 1 / -1; grid-row: auto; }
   .prateleira .alta img { max-height: 22rem; align-self: center; }
@@ -272,7 +272,7 @@ fieldset input:focus-visible + span { outline: 3px solid var(--ciano); outline-o
   .prateleira li:not(.alta) a { margin-top: auto; }
   .prateleira .alta img { max-height: 19rem; }
   .botao { width: 100%; }
-  .contato img { width: 11rem; }
+  .contato ul { flex-direction: column; }
 }
 
 /* Celular deitado: texto à esquerda, impressora à direita. */
