@@ -228,6 +228,11 @@ fieldset input:focus-visible + span { outline: 3px solid var(--ciano); outline-o
 .contato a:hover { text-decoration: underline; }
 .contato span { margin-right: 0.4rem; color: var(--lilas); font-weight: 400; }
 
+/* A Anybody assenta acima do centro da linha; isto alinha o nome com a logo e os links. */
+@media (min-width: 601px) {
+  .marca span, .contato p { position: relative; top: 0.12em; }
+}
+
 .perdida { display: grid; align-content: center; justify-items: start; gap: 1.5rem; min-height: 100svh; padding: var(--margem); background: var(--violeta); color: var(--branco); --foco: var(--ciano); }
 .painel[hidden] { display: none; }
 
