@@ -13,10 +13,10 @@
 }
 
 :root {
-  --violeta: #5a2be0;      /* roxo do X da logo: a área da impressora */
+  --violeta: #5a2be0;      /* roxo da logo: a área da impressora */
   --violeta-fundo: #4119b3;
   --tinta: #1a1233;
-  --prata: #e4e1ee;        /* metal das letras da logo */
+  --prata: #e4e1ee;        /* cinza das camadas da logo */
   --branco: #fbfaff;
   --lilas: #d9ccff;        /* texto secundário sobre violeta e tinta */
   --cinza: #544b70;        /* texto secundário sobre prata */
